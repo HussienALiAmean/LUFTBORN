@@ -1,0 +1,21 @@
+.navbar {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar-transparent {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.navbar-solid {
+  background: rgba(13, 110, 253, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+body {
+  padding-top: 70px;
+}
+
+.navbar-solid .nav-link {
+  color: #fff !important;
+}

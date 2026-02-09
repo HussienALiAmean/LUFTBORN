@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LUFTBORN.API/LUFTBORN.API.csproj" Id="9375c5cf-1014-4b4b-8818-f84d5d4c4e80" />
+  <Project Path="LUFTBORN.Application/LUFTBORN.Application.csproj" />
+  <Project Path="LUFTBORN.Domain/LUFTBORN.Domain.csproj" />
+  <Project Path="LUFTBORN.Infrastructure/LUFTBORN.Infrastructure.csproj" />
+</Solution>

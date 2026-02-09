@@ -1,0 +1,96 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="row w-100 justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white py-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">
+              <i class="bi bi-person-circle me-2"></i>
+              {{ 'auth.login_title' | translate }}
+            </h3>
+            <button class="btn btn-outline-light btn-sm"  (click)="changelang()" title="{{ 'common.change_language' | translate }}" >
+              <i class="bi bi-translate me-1"></i> {{ currentlang === 'en' ? 'العربية' : 'English' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <div *ngIf="globalErrorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ globalErrorMessage }}
+            <button type="button" class="btn-close" (click)="globalErrorMessage = ''"></button>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-4">
+              <label for="email" class="form-label"> <i class="bi bi-envelope me-1"></i> {{ 'auth.email' | translate }} </label>
+              <input  type="email" id="email" formControlName="email" class="form-control form-control-lg" [class.is-invalid]="submitted && loginForm.get('email')?.invalid" placeholder="name@example.com" />
+              <div *ngIf="submitted && loginForm.get('email')?.invalid" class="invalid-feedback">
+                <div *ngIf="loginForm.get('email')?.errors?.['required']"> {{ 'auth.email_required' | translate }}</div>
+                <div *ngIf="loginForm.get('email')?.errors?.['email']"> {{ 'auth.valid_email_required' | translate }}</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="password" class="form-label">  <i class="bi bi-lock me-1"></i> {{ 'auth.password' | translate }} </label>
+              <div class="input-group">
+                <input [type]="showPassword ? 'text' : 'password'"  id="password" formControlName="password" class="form-control form-control-lg border-end-0"
+                  [class.is-invalid]="submitted && loginForm.get('password')?.invalid"
+                  placeholder="{{ 'auth.password_placeholder' | translate }}" />
+                <button  class="btn btn-outline-secondary border-start-0" type="button" (click)="togglePasswordVisibility()">
+                  <i class="bi" [class.bi-eye]="!showPassword" [class.bi-eye-slash]="showPassword"></i>
+                </button>
+              </div>
+              <div *ngIf="submitted && loginForm.get('password')?.invalid" class="invalid-feedback">
+                <div *ngIf="loginForm.get('password')?.errors?.['required']"> {{ 'auth.password_required' | translate }} </div>
+                <div *ngIf="loginForm.get('password')?.errors?.['minlength']">{{ 'auth.password_min_length' | translate }} </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input  class="form-check-input"  type="checkbox" id="rememberMe"  formControlName="rememberMe"  />
+                <label class="form-check-label" for="rememberMe">{{ 'auth.remember_me' | translate }} </label>
+              </div>
+              <a href="/forgot-password" class="text-decoration-none text-primary"> {{ 'auth.forgot_password' | translate }} </a>
+            </div>
+ 
+            <button type="submit"  class="btn btn-primary btn-lg w-100 mb-3"   [disabled]="isLoading" >
+              <span *ngIf="!isLoading"> <i class="bi bi-box-arrow-in-right me-2"></i> {{ 'auth.login' | translate }} </span>
+              <span *ngIf="isLoading"> <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ 'auth.logging_in' | translate }}
+              </span>
+            </button>
+
+            <div class="d-flex align-items-center my-4">
+              <hr class="flex-grow-1" />
+              <span class="mx-3 text-muted">{{ 'auth.or' | translate }}</span>
+              <hr class="flex-grow-1" />
+            </div>
+
+            <button type="button" class="btn btn-outline-primary btn-lg w-100" (click)="loginByadfs()" [disabled]="isOAuthLoading" >
+              <span *ngIf="!isOAuthLoading"><i class="bi bi-microsoft me-2"></i> {{ 'auth.login_with_adfs' | translate }} </span>
+              <span *ngIf="isOAuthLoading"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                {{ 'auth.connecting_to_adfs' | translate }}
+              </span>
+            </button>
+
+            <div class="text-center mt-4">
+              <p class="text-muted">  {{ 'auth.no_account' | translate }}
+                 <a routerLink="/register" class="text-decoration-none fw-bold text-primary"> {{ 'auth.register_here' | translate }}</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <p class="text-muted small">
+          {{ 'auth.copyright' | translate }} © 
+          <br />
+          <a href="#" class="text-decoration-none text-muted">{{ 'auth.terms' | translate }}</a> |
+          <a href="#" class="text-decoration-none text-muted">{{ 'auth.privacy' | translate }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

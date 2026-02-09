@@ -1,0 +1,61 @@
+
+<br>
+<br>
+<br>
+<div class="error-container">
+  <div class="floating-elements">
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+  </div>
+  
+  <div class="error-left">
+    <div class="error-icon">
+      <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <div class="error-message-left">
+      <h2>{{ 'shared.oops' | translate }}</h2>
+      <p>{{ 'shared.somethingWentWrong' | translate }}</p>
+    </div>
+  </div>
+  
+  <div class="error-right">
+    <div class="error-code">{{ errorCode }}</div>
+     <ng-container *ngIf="currentDir === 'rtl'; else ltrDescription">
+           <h1 class="error-title">{{ errorTitleAR }}</h1>
+      </ng-container>
+      <ng-template #ltrDescription>
+           <h1 class="error-title">{{ errorTitle }}</h1>
+      </ng-template>
+    <p class="error-description">
+      <ng-container *ngIf="currentDir === 'rtl'; else ltrDescription">
+        {{ errorDescriptionAR }}  
+      </ng-container>
+      <ng-template #ltrDescription>
+        {{ errorDescription }}
+      </ng-template>
+    </p>
+    
+    <div class="error-actions">
+      <button class="btn-error btn-primary-error" (click)="goHome()">
+        <i class="fas fa-home me-2"></i> {{ 'shared.goHome' | translate }}
+      </button>
+      <button class="btn-error btn-outline-error" (click)="goBack()">
+        <i class="fas fa-arrow-left me-2"></i> {{ 'shared.goBack' | translate }}
+      </button>
+      <button class="btn-error btn-outline-error" (click)="contactSupport()">
+        <i class="fas fa-envelope me-2"></i> {{ 'shared.contactSupport' | translate }}
+      </button>
+    </div>
+    
+    <div class="error-details">
+      <summary>{{ 'shared.errorDetails' | translate }}</summary>
+      <ng-container *ngIf="currentDir === 'rtl'; else ltrDescription">
+         <pre>{{ errorDetailsAR }}</pre>
+      </ng-container>
+      <ng-template #ltrDescription>
+        <pre>{{ errorDetails }}</pre>
+      </ng-template>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="loader-overlay" *ngIf="isLoading$ | async">
+  <div class="loader-container">
+    <div class="d-flex flex-column align-items-center">
+      <div [class]="getSpinnerClass() + ' text-' + color + ' ' + getSpinnerSize()" 
+           role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      
+      <p *ngIf="showText" class="mt-2 text-muted">{{text}}</p>
+    </div>
+  </div>
+</div>

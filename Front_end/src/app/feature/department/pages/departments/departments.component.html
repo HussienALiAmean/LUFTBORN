@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h3>Departments</h3>
+    </div>
+
+    <div class="col-12">
+      <app-generic-table
+        [columns]="columns"
+        [data]="departments"
+        (view)="viewStudents($event)"
+        (delete)="delete($event)">
+      </app-generic-table>
+    </div>
+
+    <div class="col-12 d-flex justify-content-center">
+      <button class="btn btn-secondary me-2" (click)="Prev()" [disabled]="page === 1">Prev</button>
+      <button class="btn btn-secondary" (click)="Next()" [disabled]="page === totalPages">Next</button>
+    </div>
+  </div>
+</div>

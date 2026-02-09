@@ -1,0 +1,167 @@
+<div class="registration-background-container">
+    <div class=" d-flex justify-content-center  p-4">
+        <div class="register-container ">
+            <div class="register-left">
+                <div class="logo">UniTalant</div>
+                <div class="slogan">{{ 'auth.Join_our_community_of_exceptional_talents' | translate }}</div>
+                
+              
+            </div>
+            
+            <div class="register-right text-center">
+                <!-- Language toggle -->
+                <div class="row d-">
+                    <div class="col-1">
+                    <button class="btn-lang" (click)="changelang()">
+                            <i class="fas fa-globe me-1"></i> {{ currentlang }}
+                        </button>
+                    </div>
+                </div>
+                <h1 class="welcome-text">{{ 'auth.Create_Account' | translate }}</h1>
+                <p class="register-subtitle">{{ 'auth.Complete_your_personal_profile' | translate }} </p>
+
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 50;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span class="active">{{ 'auth.Step_1_Basic_Info' | translate }}</span>
+                        <span>{{ 'auth.Step_2_Professional' | translate }}</span>
+                    </div>
+                </div>
+                
+                
+                <!-- <div class="talent-type-selector">
+                    <div class="talent-type-btn" [class.active]="selectedTalentType === 'developer'" (click)="selectTalentType('developer')">
+                        <i class="fas fa-code  "></i>
+                        <span class="mx-2">{{ 'auth.Developer' | translate }}</span>
+                    </div>
+                    <div class="talent-type-btn" [class.active]="selectedTalentType === 'designer'" (click)="selectTalentType('designer')">
+                        <i class="fas fa-paint-brush"></i>
+                        <span class="mx-2">{{ 'auth.Designer' | translate }}</span>
+                    </div>
+                    <div class="talent-type-btn" [class.active]="selectedTalentType === 'business'" (click)="selectTalentType('business')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="mx-2">{{ 'auth.Business' | translate}} </span>
+                    </div>
+                </div> -->
+                
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <i class="fas fa-user form-icon"></i>
+                                <input type="text" class="form-control" formControlName="firstName" placeholder="{{ 'auth.First_Name' | translate }}">
+                            </div>
+                            <div *ngIf="(submitted || registerForm.controls['firstName'].touched) && registerForm.controls['firstName'].errors" class="text-danger ">
+                                    <small>{{ 'auth.First_Name_is_required' | translate }}</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <i class="fas fa-user form-icon"></i>
+                                <input type="text" class="form-control" formControlName="lastName" placeholder="{{ 'auth.Last_Name' | translate }}">
+                            </div>
+                            <div *ngIf="(submitted || registerForm.controls['lastName'].touched) && registerForm.controls['lastName'].errors" class="text-danger">
+                                    <small>{{ 'auth.Last_Name_is_required' | translate }}</small>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <i class="fas fa-phone-volume form-icon"></i>
+                        <input type="text" class="form-control" formControlName="mobile" placeholder="{{ 'auth.Mobile' | translate }}">
+                    </div>
+                    <div *ngIf="(submitted || registerForm.controls['mobile'].touched) && registerForm.controls['mobile'].errors" class="text-danger">
+                            <small>{{ 'auth.Mobile_is_required' | translate }}</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-envelope form-icon"></i>
+                        <input type="email" class="form-control" formControlName="email" placeholder="{{ 'auth.Email' | translate }}">
+                    </div>
+                    <div *ngIf="(submitted || registerForm.controls['email'].touched) && registerForm.controls['email'].errors" class="text-danger">
+                            <small *ngIf="registerForm.controls['email'].errors['required']">{{ 'auth.Email_is_required' | translate }}</small>
+                            <small *ngIf="registerForm.controls['email'].errors['email']">{{ 'auth.Please_enter_a_valid_email' | translate }}</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-lock form-icon"></i>
+                        <input 
+                            [type]="showPassword ? 'text' : 'password'" 
+                            class="form-control" 
+                            formControlName="password" 
+                            placeholder="{{'auth.Password' | translate}}"  >
+                        <button 
+                            type="button" 
+                            class="password-toggle" 
+                            (click)="togglePasswordVisibility()"
+                            [attr.aria-label]="showPassword ? ('auth.Hide_password' | translate) : ('auth.Show_password' | translate)"
+                        >
+                            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                        </button>
+                    </div> 
+                    <div *ngIf="(submitted || registerForm.controls['password'].touched) && registerForm.controls['password'].errors" class="text-danger">
+                        <small *ngIf="registerForm.controls['password'].errors['required']">{{'auth.Password_is_required' | translate}}</small>
+                        <small *ngIf="registerForm.controls['password'].errors['minlength']">{{'auth.Password_must_be_at_least_6_characters' | translate}}</small>
+                    </div>
+                
+                    <div class="form-group">
+                        <i class="fas fa-lock form-icon"></i>
+                        <input 
+                            [type]="showPassword ? 'text' : 'password'" 
+                            class="form-control" 
+                            formControlName="confirmPassword" 
+                            placeholder="{{'auth.Confirm_Password' | translate}}"
+                        >
+                        <!-- Eye icon button -->
+                        <button 
+                            type="button" 
+                            class="password-toggle" 
+                            (click)="togglePasswordVisibility()"
+                            [attr.aria-label]="showPassword ? ('auth.Hide_password' | translate) : ('auth.Show_password' | translate)" >
+                            <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                        </button>
+                    </div>
+                    <div *ngIf="(submitted || registerForm.controls['confirmPassword'].touched) && registerForm.controls['confirmPassword'].errors" class="text-danger">
+                        <small *ngIf="registerForm.controls['confirmPassword'].errors['required']">{{'auth.Password_is_required' | translate}}</small>
+                        <small *ngIf="registerForm.controls['confirmPassword'].errors?.['mustMatch']">{{ 'auth.Passwords_must_match' | translate }}</small>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" formControlName="terms" id="terms">
+                        <label class="form-check-label" for="terms">{{ 'auth.I_agree_to_the' | translate }} <a routerLink="/home/terms-and-conditions" style="color: var(--primary);">{{ 'auth.Terms_and_Conditions' | translate }}</a> {{ 'auth.and' | translate }} <a routerLink="/home/privacy-policy" style="color: var(--primary);">{{ 'auth.Privacy_Policy' | translate }}</a></label>
+                        <div *ngIf="(submitted || registerForm.controls['terms'].touched) && registerForm.controls['terms'].errors" class="text-danger">
+                            <small>{{ 'auth.You_must_accept_the_terms_and_conditions' | translate }}</small>
+                        </div>
+                    </div>
+                    <div *ngIf="globalErrorMessage" class="alert alert-danger ">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ globalErrorMessage }}
+                    </div>
+
+                <button  type="submit" class="btn btn-register"  [disabled]="registerForm.invalid || submitted"> {{ submitted ? ('auth.Loading' | translate) : ('auth.Create_Account' | translate) }} </button>
+    
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-text">{{ 'auth.or_sign_up_with' | translate }}</div>
+                        <div class="divider-line"></div>
+                    </div>
+                    
+                    <div class="social-register">
+                        <button type="button" class="btn btn-outline-primary btn-lg w-100" (click)="loginByadfs()" [disabled]="submitted" >
+                            <span *ngIf="!submitted"><i class="bi bi-microsoft me-2"></i> {{ 'auth.login_with_adfs' | translate }} </span>
+                            <span *ngIf="submitted"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                {{ 'auth.connecting_to_adfs' | translate }}
+                            </span>
+                        </button>
+                    </div>
+                    
+                    <div class="login-link">
+                    {{ 'auth.Already_have_an_account' | translate }} <a routerLink="/auth/login">{{ 'auth.Sign_in' | translate }}</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<table class="table table-bordered table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th *ngFor="let col of columns">{{ col.label }}</th>
+      <th *ngIf="actions">Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let item of data">
+      <td *ngFor="let col of columns">
+        {{ item[col.key] }}
+      </td>
+
+      <td *ngIf="actions">
+        <button class="btn btn-sm btn-primary me-1" (click)="view.emit(item)">View</button>
+        <button class="btn btn-sm btn-warning me-1" (click)="edit.emit(item)">Edit</button>
+        <button class="btn btn-sm btn-danger" (click)="delete.emit(item)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
