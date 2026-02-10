@@ -37,6 +37,13 @@
 .badge.bg-info {
   animation: pulse 2s infinite;
 }
+.btn-sm {
+  transition: all 0.2s ease;
+}
+
+.btn-sm:hover {
+  transform: translateY(-1px);
+}
 
 @keyframes pulse {
   0%, 100% {

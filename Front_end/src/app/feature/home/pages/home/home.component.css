@@ -1,0 +1,39 @@
+.hero {
+  min-height: 100vh;
+  background: linear-gradient( rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/assets/hero-bg.jpg') center/cover no-repeat;
+  padding-top: 80px;
+}
+
+.hero-img {
+  max-height: 420px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.features {
+  background-color: #f8f9fa;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+.cta {
+  background: linear-gradient(135deg, #0dcaf0, #0d6efd);
+  padding: 5rem 1rem;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}

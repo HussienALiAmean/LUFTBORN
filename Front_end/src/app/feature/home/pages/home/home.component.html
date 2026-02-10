@@ -1,0 +1,62 @@
+<section class="hero d-flex align-items-center text-center text-lg-start">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold text-white">
+          Building Enterprise <span class="text-info">Digital Solutions</span>
+        </h1>
+
+        <p class="lead text-light mt-3">
+          Angular & .NET powered platform designed for scalability, security, and performance.
+        </p>
+
+        <div class="mt-4">
+          <a routerLink="/login" class="btn btn-info btn-lg me-2">
+            Get Started
+          </a>
+          <a routerLink="/about" class="btn btn-outline-light btn-lg">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <img src="assets/hero.svg"
+             alt="Enterprise illustration"
+             class="img-fluid hero-img">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Why Choose Our Platform?</h2>
+      <p class="text-muted">Built following enterprise best practices</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let feature of features">
+        <div class="feature-card text-center p-4 h-100">
+          <i class="bi {{ feature.icon }} fs-1 text-info"></i>
+          <h5 class="mt-3 fw-semibold">{{ feature.title }}</h5>
+          <p class="text-muted mt-2">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta text-center text-white">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Ready to Explore?</h2>
+    <p class="mb-4">
+      Manage departments and students with a modern, scalable system.
+    </p>
+   
+  </div>
+</section>

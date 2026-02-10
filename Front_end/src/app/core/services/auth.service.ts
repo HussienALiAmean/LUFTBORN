@@ -123,7 +123,8 @@ export class AuthService {
   {
     this.onLogout.emit();
     
-    this.storage.remove('token');
+    this.storage.remove('accessToken');
+    this.storage.remove('refreshToken');
     this.storage.remove('userId');
     this.storage.remove('userEmail');
     this.storage.remove('REMEMBERED_EMAIL_KEY');

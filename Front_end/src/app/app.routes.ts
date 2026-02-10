@@ -9,18 +9,23 @@ import { HomeLayoutComponent } from './layouts/home-layout/home-layout.component
 export const routes: Routes = [
 
     { path: '',
-      redirectTo: 'departments',
+      redirectTo: 'home',
       pathMatch: 'full'
     },
-    { path: 'departments',
-      canActivate: [authGuard],
+    {
+      path: 'home',
       component: HomeLayoutComponent,
-      loadChildren: () =>import('./feature/department/department.module').then(m => m.DepartmentModule)
+      loadChildren: () => import('./feature/home/home.module').then(m => m.HomeModule)
     },
     { path: 'auth',
       component: AuthLayoutComponent,
       canActivate: [guestGuard],
       loadChildren: () => import('./feature/auth/auth.module').then(m => m.AuthModule)
+    },
+    { path: 'departments',
+      canActivate: [authGuard],
+      component: HomeLayoutComponent,
+      loadChildren: () =>import('./feature/department/department.module').then(m => m.DepartmentModule)
     },
     { path: '**',
       component: ErrorLayoutComponent,

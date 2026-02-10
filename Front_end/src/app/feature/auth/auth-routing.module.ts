@@ -1,11 +1,11 @@
 import { RouterModule, Routes } from "@angular/router";
 import { LoginComponent } from "./pages/login/login.component";
 import { NgModule } from "@angular/core";
-import { RegistrationComponent } from "./pages/registration/registration.component";
+import { RegisterComponent } from "./pages/register/register.component";
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent },  
-  { path: 'Registration', component: RegistrationComponent }  ,
+  { path: 'register', component: RegisterComponent }  ,
   { path: '', redirectTo: 'login', pathMatch: 'full' },  
   { path: '**', loadComponent: () => import('../../shared/components/error/error.component').then(c => c.ErrorComponent) }  
 ];
