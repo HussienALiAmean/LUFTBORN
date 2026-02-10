@@ -1,0 +1,15 @@
+table thead th {
+  letter-spacing: 0.05em;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(13, 202, 240, 0.05);
+}
+
+.btn-group .btn {
+  border-radius: 0.5rem;
+}

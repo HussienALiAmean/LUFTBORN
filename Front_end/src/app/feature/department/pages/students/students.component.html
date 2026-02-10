@@ -10,7 +10,10 @@
     <div class="col-12">
       <app-generic-table
         [columns]="columns"
-        [data]="students">
+        [data]="students"
+        (edit)="editeStudent($event)"
+        (delete)="deleteStudent($event)"
+        (view)="viewStudent($event)">
       </app-generic-table>
     </div>
 </div>
@@ -22,3 +25,18 @@
   (submit)="saveStudent($event)"
   (close)="showModal = false">
 </app-generic-modal>
+<app-generic-update-modal
+  *ngIf="showUpdateModal"
+  title="Update Student"
+  [fields]="studentFields"
+  [model]="studentModel"
+  (save)="updateStudent($event)"
+  (close)="showUpdateModal = false">
+</app-generic-update-modal>
+<app-generic-view-modal
+  *ngIf="showViewModal"
+  title="Student Details"
+  [model]="studentModel"
+  [fields]="studentFields"
+  (close)="showViewModal = false">
+</app-generic-view-modal>

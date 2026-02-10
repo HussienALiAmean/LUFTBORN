@@ -25,15 +25,34 @@
 		"cookies": "سياسة الكوكيز"
 	},
 	"auth": {
-		"departments": "الأقسام",
-		"add-new-department": "إضافة قسم جديد",
-		"name": "الإسم",
-		"description": "الوصف"
+		"login_title": "سجل دخول إلى حسابك",
+		"email": "البريد الالكتروني",
+		"password": "كلمة المرور",
+		"remember_me": "تذكرني",
+		"forgot_password": "نسيت كلمة المرور؟",
+		"login": "دخول",
+		"no_account": "لا يوجد لديك حساب؟",
+		"register": "سجل",
+		"change_language": "تغيير اللغة",
+		"email_required": "البريد الالكتروني مطلوب",
+		"valid_email_required": "الرجاء أدخل عنوان بريدي الكتروني الصحيح",
+		"password_placeholder": "أدخل كلمة المرور",
+		"password_required": "كلمة المرور مطلوبة",
+		"password_minlength": "كلمة المرور يجب أن تكون على الأقل 6 أحرف",
+		"logging_in": "جاري الدخول...",
+		"or": "أو",
+		"login_with_adfs": "دخول باستخدام ADFS",
+		"connecting_to_adfs": "جاري الاتصال بـ ADFS...",
+		"register_here": "سجل هنا",
+		"copyright": "© 2024 LUFTBORN. كل الحقوق محفوظة.",
+		"terms": "شروط الخدمة",
+		"privacy": "سياسة الخصوصية"
 	},
 	"department": {
 		"departments": "الأقسام",
 		"add-new-department": "إضافة قسم جديد",
 		"name": "الإسم",
 		"description": "الوصف"
-	}
+	},
+	"home": {}
 }

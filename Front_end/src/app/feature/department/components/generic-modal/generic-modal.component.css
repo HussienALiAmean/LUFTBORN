@@ -1,0 +1,30 @@
+.custom-modal {
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  border-radius: 1rem;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+  border-color: #0dcaf0;
+}
+
+.modal-footer button {
+  min-width: 140px;
+}

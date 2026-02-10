@@ -18,11 +18,11 @@ export class HeaderComponent {
 
   navigationItems = [
     { path: '/home', label: 'Home' },
-    { path: '/services', label: 'Services' },
-    { path: '/solutions', label: 'Solutions' },
-    { path: '/case-studies', label: 'Case Studies' },
-    { path: '/about', label: 'About Us' },
-    { path: '/contact', label: 'Contact' }
+    { path: '/departments', label: 'Services' },
+    { path: '/departments', label: 'Solutions' },
+    { path: '/departments', label: 'Case Studies' },
+    { path: '/departments', label: 'About Us' },
+    { path: '/departments', label: 'Contact' }
   ];
 
   constructor( private authService: AuthService,  private router: Router, private translate: TranslateService ) {}

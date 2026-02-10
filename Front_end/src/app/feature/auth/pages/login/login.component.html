@@ -8,9 +8,6 @@
               <i class="bi bi-person-circle me-2"></i>
               {{ 'auth.login_title' | translate }}
             </h3>
-            <button class="btn btn-outline-light btn-sm"  (click)="changelang()" title="{{ 'common.change_language' | translate }}" >
-              <i class="bi bi-translate me-1"></i> {{ currentlang === 'en' ? 'العربية' : 'English' }}
-            </button>
           </div>
         </div>
 
@@ -51,7 +48,6 @@
                 <input  class="form-check-input"  type="checkbox" id="rememberMe"  formControlName="rememberMe"  />
                 <label class="form-check-label" for="rememberMe">{{ 'auth.remember_me' | translate }} </label>
               </div>
-              <a href="/forgot-password" class="text-decoration-none text-primary"> {{ 'auth.forgot_password' | translate }} </a>
             </div>
  
             <button type="submit"  class="btn btn-primary btn-lg w-100 mb-3"   [disabled]="isLoading" >
@@ -76,7 +72,7 @@
 
             <div class="text-center mt-4">
               <p class="text-muted">  {{ 'auth.no_account' | translate }}
-                 <a routerLink="/register" class="text-decoration-none fw-bold text-primary"> {{ 'auth.register_here' | translate }}</a>
+                 <a routerLink="/auth/register" class="text-decoration-none fw-bold text-primary"> {{ 'auth.register_here' | translate }}</a>
               </p>
             </div>
           </form>

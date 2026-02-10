@@ -15,4 +15,11 @@ export class StudentService {
   create(data: any) {
     return this.httpService.post<PagedResult<Student>>(this.api, data);
   }
+  update(data: any) {
+    return this.httpService.put<PagedResult<Student>>(`${this.api}/${data.id}`, data);
+  }
+  delete(id: string) {
+    return this.httpService.delete(`${this.api}/${id}`);
+  }
+  
 }

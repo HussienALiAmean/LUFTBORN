@@ -10,8 +10,9 @@
       <app-generic-table
         [columns]="columns"
         [data]="departments"
+        (edit)="editdepartment($event)"
         (view)="viewStudents($event)"
-        (delete)="delete($event)">
+        (delete)="deleteDepartment($event)">
       </app-generic-table>
     </div>
     
@@ -30,3 +31,11 @@
       (submit)="saveDepartment($event)"
       (close)="showModal = false">
 </app-generic-modal>
+<app-generic-update-modal
+      *ngIf="showUpdateModal"
+      title="Update Department"
+      [fields]="departmentFields"
+      [model]="departmentModel"
+      (save)="updateDepartment($event)"
+      (close)="showUpdateModal = false">
+</app-generic-update-modal>

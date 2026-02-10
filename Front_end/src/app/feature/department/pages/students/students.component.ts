@@ -18,8 +18,11 @@ export class StudentsComponent {
   page = 1;
   size = 10;
   showModal = false;
+  showUpdateModal = false;
+  showViewModal = false;
 
   studentModel = {
+    id: '',
     fullName: '',
     departmentId: ''
   };
@@ -28,8 +31,7 @@ export class StudentsComponent {
     { key: 'fullName', label: 'Full Name', type: 'text' },
   ];
   columns = [
-    { key: 'fullName', label: 'Full Name' },
-    { key: 'department.name', label: 'Department' }
+    { key: 'fullName', label: 'Full Name' }
   ];
 
   constructor(private route: ActivatedRoute,private studentService: StudentService , private departmentService: DepartmentService)
@@ -44,21 +46,43 @@ export class StudentsComponent {
   }
 
   loadStudents() {
+    this.studentModel = { id: '', fullName: '', departmentId: this.departmentId };
     this.studentService.getByDepartment(this.departmentId, this.page, this.size)
       .subscribe(res => this.students = res.items);
   }
   
   
   openAddStudent() {
-  this.studentModel = { fullName: '', departmentId: this.departmentId };
+  this. studentModel = { id: '', fullName: '', departmentId: this.departmentId };
   this.showModal = true;
 }
+  
+  viewStudent(student: Student) {
+    this.studentModel = { id: student.id, fullName: student.fullName, departmentId: student.departmentId };
+    this.showViewModal = true;
+  }
 
   saveStudent(data: any) {
     data.departmentId = this.departmentId;
     this.studentService.create(data).subscribe(() => {
       this.showModal = false;
+      this.studentModel = { id: '', fullName: '', departmentId: this.departmentId };
       this.loadStudents();
     });
+  }
+  editeStudent(student: Student) {
+      this.studentModel = { id: student.id, fullName: student.fullName, departmentId: student.departmentId };
+      this.showUpdateModal = true;
+  }
+  updateStudent(data: any) {
+      data.departmentId = this.departmentId;
+      this.studentService.update(data).subscribe(() => {
+          this.studentModel = { id: '', fullName: '', departmentId: this.departmentId };
+          this.showUpdateModal = false;
+          this.loadStudents();
+      });
+  }
+  deleteStudent(student: Student) {
+      this.studentService.delete(student.id).subscribe(() => this.loadStudents());
   }
 }
