@@ -1,12 +1,9 @@
 <footer class="bg-dark text-light pt-5">
-  <div class="container">
+  <div class="container ">
     
     <!-- Main Footer Content -->
-    <div class="row g-5">
-      
-      <!-- LUFTBORN Brand Column -->
-      <div class="col-lg-4">
-        <div class="brand-section">
+    <div class="row  g-5 justify-space-between">
+        <div class="col-lg-4 textalign-start">
           <div class="d-flex align-items-center mb-4">
             <span class="h1 fw-bold text-info mb-0">LUFTBORN</span>
             <span class="badge bg-gradient-primary ms-2">TECH</span>
@@ -15,9 +12,9 @@
           <p class="text-light-emphasis mb-4 fs-5">
             {{ 'shared.footerDescription' | translate }}
           </p>
-          
-          <!-- Contact Info -->
-          <div class="contact-info mb-4">
+        </div>
+        <div class="col-lg-4 textalign-center">
+           <div class="contact-info mb-4">
             <div class="d-flex align-items-center mb-2">
               <i class="bi bi-geo-alt text-info me-3"></i>
               <span class="text-light-emphasis">123 Innovation Drive, Tech City</span>
@@ -31,21 +28,17 @@
               <span class="text-light-emphasis" [innerHTML]="'info@luftborn.com'"></span>
             </div>
           </div>
-          
-          <!-- Social Icons -->
-          <div class="social-icons">
-            <h6 class="text-uppercase mb-3 text-light">{{ 'shared.followUs' | translate }}</h6>
-            <div class="d-flex gap-2">
-              <a *ngFor="let social of socialLinks"
-                 [href]="social.url"
-                 class="btn btn-outline-info btn-lg rounded-circle d-flex align-items-center justify-content-center social-icon-hover"
-                 [attr.aria-label]="social.label">
-                <i [class]="social.icon"></i>
-              </a>
-            </div>
-          </div>
         </div>
-      </div>
+        <div class="col-lg-4 textalign-end">
+            <div class="social-icons">
+                      <h6 class="text-uppercase mb-3 text-light">{{ 'shared.followUs' | translate }}</h6>
+                      <div class="d-flex gap-2">
+                        <a *ngFor="let social of socialLinks" [href]="social.url" class="btn btn-outline-info btn-lg rounded-circle d-flex align-items-center justify-content-center social-icon-hover" [attr.aria-label]="social.label">
+                          <i [class]="social.icon"></i>
+                        </a>
+                      </div>
+            </div>
+        </div>
     </div>
 
     <!-- Divider -->
