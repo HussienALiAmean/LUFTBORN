@@ -12,4 +12,7 @@ export class StudentService {
   getByDepartment(depId: string, page: number, size: number) {
     return this.httpService.get<PagedResult<Student>>(`${this.api}/department/${depId}?pageNumber=${page}&pageSize=${size}`);
   }
+  create(data: any) {
+    return this.httpService.post(this.api, data);
+  }
 }

@@ -1,21 +1,79 @@
+
 .navbar {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s ease-in-out;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
-.navbar-transparent {
-  background-color: transparent;
-  box-shadow: none;
+.navbar.bg-transparent {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent) !important;
 }
 
-.navbar-solid {
-  background: rgba(13, 110, 253, 0.9);
-  backdrop-filter: blur(8px);
+.navbar.bg-dark {
+  background-color: rgba(33, 37, 41, 0.95) !important;
+  backdrop-filter: blur(10px);
+}
+
+.nav-link.active {
+  background-color: rgba(13, 202, 240, 0.15) !important;
+  border: 1px solid rgba(13, 202, 240, 0.3);
+}
+
+.nav-link {
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline-info:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(13, 202, 240, 0.3);
+  transition: all 0.3s ease;
+}
+
+.badge.bg-info {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(13, 202, 240, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(13, 202, 240, 0);
+  }
 }
 
 body {
-  padding-top: 70px;
+  padding-top: 80px;
 }
 
-.navbar-solid .nav-link {
-  color: #fff !important;
+@media (max-width: 992px) {
+  .navbar-collapse {
+    background-color: rgba(33, 37, 41, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+  }
+  
+  .nav-item {
+    margin: 0.25rem 0;
+  }
+  
+  .nav-link {
+    text-align: center;
+  }
+  
+  .btn-lg {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.navbar {
+  z-index: 1030;
 }

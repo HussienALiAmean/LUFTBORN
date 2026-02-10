@@ -1,64 +1,80 @@
- 
-        .footer {
-            background: white;
-            padding: 40px 0;
-            margin-top: 50px;
-        }
-        
-        .footer-logo {
-            font-weight: 900;
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 20px;
-            display: block;
-        }
-        
-        .footer-links {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-links a {
-            color: #6c757d;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-        
-        .social-icons {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #f8f9fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--dark);
-            transition: all 0.3s;
-        }
-        
-        .social-icon:hover {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .copyright {
-            text-align: center;
-            padding: 20px 0;
-            color: #6c757d;
-            border-top: 1px solid #eaeaea;
-            margin-top: 40px;
-        }
-        
+:host {
+  display: block;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.bg-dark {
+  background: linear-gradient(135deg, #0c0c14 0%, #1a1a2e 100%) !important;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(45deg, #00b4d8, #0077b6) !important;
+}
+
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  color: #00b4d8 !important;
+  transform: translateX(5px);
+  text-decoration: none;
+}
+
+.social-icon-hover {
+  width: 48px;
+  height: 48px;
+  transition: all 0.3s ease;
+  border-width: 2px;
+}
+
+.social-icon-hover:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 180, 216, 0.4);
+  background-color: #00b4d8;
+  color: #0c0c14 !important;
+}
+
+.contact-info i {
+  width: 20px;
+  text-align: center;
+}
+
+.form-control.bg-dark:focus {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-color: #00b4d8;
+  box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+  color: #fff;
+}
+
+.btn-link:hover i {
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  :host .brand-section {
+    text-align: center;
+  }
+  
+  :host .contact-info {
+    justify-content: center;
+  }
+  
+  :host .social-icons {
+    justify-content: center;
+  }
+  
+  :host h5 {
+    font-size: 1rem;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.badge.bg-gradient-primary {
+  animation: pulse-glow 2s infinite;
+}

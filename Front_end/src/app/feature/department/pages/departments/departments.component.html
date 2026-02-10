@@ -3,7 +3,9 @@
     <div class="col-12">
       <h3>Departments</h3>
     </div>
-
+      <div class="col-12 mb-3">
+        <button class="btn btn-primary" (click)="openAddDepartment()" >Add Department</button>
+      </div>
     <div class="col-12">
       <app-generic-table
         [columns]="columns"
@@ -12,6 +14,7 @@
         (delete)="delete($event)">
       </app-generic-table>
     </div>
+    
 
     <div class="col-12 d-flex justify-content-center">
       <button class="btn btn-secondary me-2" (click)="Prev()" [disabled]="page === 1">Prev</button>
@@ -19,3 +22,11 @@
     </div>
   </div>
 </div>
+<app-generic-modal
+      *ngIf="showModal"
+      title="Add Department"
+      [fields]="departmentFields"
+      [model]="departmentModel"
+      (submit)="saveDepartment($event)"
+      (close)="showModal = false">
+</app-generic-modal>

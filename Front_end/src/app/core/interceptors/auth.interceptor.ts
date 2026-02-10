@@ -14,7 +14,8 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token  = this.authService.getAccessToken();
     const refreshToken = this.authService.getRefreshToken();
-   
+    console.log('AuthInterceptor: Intercepting request', token);
+
     if (token) 
       request = this.addToken(request, token);
 

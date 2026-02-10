@@ -1,30 +1,29 @@
 import { Component } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ViewportScroller } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-footer',
-  imports: [TranslateModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule, TranslateModule],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+  styleUrls: ['./footer.component.css']
 })
 export class FooterComponent {
- constructor(private viewportScroller: ViewportScroller, private translate: TranslateService) {}
+  currentYear = new Date().getFullYear();
+  
+  socialLinks = [
+    { icon: 'bi bi-linkedin', url: '#', label: 'LinkedIn' },
+    { icon: 'bi bi-twitter-x', url: '#', label: 'Twitter' },
+    { icon: 'bi bi-youtube', url: '#', label: 'YouTube' },
+    { icon: 'bi bi-github', url: '#', label: 'GitHub' }
+  ];
 
-  scrollToSection(sectionId: string): void {
-    this.viewportScroller.scrollToAnchor(sectionId);
+
+  constructor(private translate: TranslateService) {}
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  scrollToSectionWithOffset(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const yOffset = -70; 
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  }
-  wiilopensone() {
-    alert(this.translate.instant('shared.wiilopensone'));
 }
-}
-

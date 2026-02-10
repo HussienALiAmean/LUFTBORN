@@ -1,1 +1,39 @@
-{}
+{
+	"shared": {
+		"footerDescription": "تطوير مستقبل التكنولوجيا. يdeliver LUFTBORN حلولا edge-cutting ترفع رحلة تحويل رقمية لك.",
+		"company": "الشركة",
+		"services": "الخدمات",
+		"aboutUs": "معلومات عنا LUFTBORN",
+		"careers": "الوظائف",
+		"press": "غرفة الصحافة",
+		"contact": "اتصل بنا",
+		"consulting": "استشارة التكنولوجيا",
+		"development": "تطوير مخصص",
+		"training": "تدريب التكنولوجي",
+		"support": "دعم 24/7",
+		"resources": "الموارد",
+		"blog": "مدونة التكنولوجيا",
+		"caseStudies": "دراسات الحالة",
+		"whitepapers": "الورقات البيضاء",
+		"webinars": "الندوات على شبكة",
+		"followUs": "اتبعنا رحلتنا",
+		"newsletter": "نظرات التكنولوجيا",
+		"emailPlaceholder": "أدخل بريدك الالكتروني",
+		"copyright": "جميع الحقوق محفوظة.",
+		"privacy": "سياسة الخصوصية",
+		"terms": "شروط الخدمة",
+		"cookies": "سياسة الكوكيز"
+	},
+	"auth": {
+		"departments": "الأقسام",
+		"add-new-department": "إضافة قسم جديد",
+		"name": "الإسم",
+		"description": "الوصف"
+	},
+	"department": {
+		"departments": "الأقسام",
+		"add-new-department": "إضافة قسم جديد",
+		"name": "الإسم",
+		"description": "الوصف"
+	}
+}

@@ -3,6 +3,9 @@
     <div class="col-12">
       <h3>Students</h3>
     </div>
+    <div class="col-12 mb-3">
+        <button class="btn btn-primary" (click)="showModal = true">Add Student</button>
+      </div>
 
     <div class="col-12">
       <app-generic-table
@@ -10,5 +13,12 @@
         [data]="students">
       </app-generic-table>
     </div>
-  </div>
 </div>
+<app-generic-modal
+  *ngIf="showModal"
+  title="Add Student"
+  [fields]="studentFields"
+  [model]="studentModel"
+  (submit)="saveStudent($event)"
+  (close)="showModal = false">
+</app-generic-modal>

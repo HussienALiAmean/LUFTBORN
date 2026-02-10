@@ -1,46 +1,85 @@
-<footer class="footer">
+<footer class="bg-dark text-light pt-5">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-4 mb-4 mb-lg-0">
-        <a href="#" class="footer-logo">UniTalant</a>
-        <p>{{ 'shared.footerDescription' | translate }}</p>
-        <div class="social-icons">
-          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+    
+    <!-- Main Footer Content -->
+    <div class="row g-5">
+      
+      <!-- LUFTBORN Brand Column -->
+      <div class="col-lg-4">
+        <div class="brand-section">
+          <div class="d-flex align-items-center mb-4">
+            <span class="h1 fw-bold text-info mb-0">LUFTBORN</span>
+            <span class="badge bg-gradient-primary ms-2">TECH</span>
+          </div>
+          
+          <p class="text-light-emphasis mb-4 fs-5">
+            {{ 'shared.footerDescription' | translate }}
+          </p>
+          
+          <!-- Contact Info -->
+          <div class="contact-info mb-4">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-geo-alt text-info me-3"></i>
+              <span class="text-light-emphasis">123 Innovation Drive, Tech City</span>
+            </div>
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi bi-telephone text-info me-3"></i>
+              <span class="text-light-emphasis">+1 (555) 123-4567</span>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="bi bi-envelope text-info me-3"></i>
+              <span class="text-light-emphasis" [innerHTML]="'info@luftborn.com'"></span>
+            </div>
+          </div>
+          
+          <!-- Social Icons -->
+          <div class="social-icons">
+            <h6 class="text-uppercase mb-3 text-light">{{ 'shared.followUs' | translate }}</h6>
+            <div class="d-flex gap-2">
+              <a *ngFor="let social of socialLinks"
+                 [href]="social.url"
+                 class="btn btn-outline-info btn-lg rounded-circle d-flex align-items-center justify-content-center social-icon-hover"
+                 [attr.aria-label]="social.label">
+                <i [class]="social.icon"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-       <div class="col-lg-2 col-md-0">
-       
+    </div>
+
+    <!-- Divider -->
+    <hr class="border-info my-5">
+
+    <!-- Bottom Footer -->
+    <div class="row align-items-center py-4">
+      <div class="col-md-6 text-center text-md-start">
+        <p class="mb-0 text-light-emphasis">
+          © {{currentYear}} <span class="text-info fw-bold">LUFTBORN</span> Technologies. 
+          {{ 'shared.copyright' | translate }}
+        </p>
       </div>
-
-      <!-- Company -->
-      <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
-        <h5>{{ 'shared.company' | translate }}</h5>
-        <ul class="footer-links">
-          <li><a routerLink="/home/about-us" href="#">{{ 'shared.aboutUs' | translate }}</a></li>
-          <li><a routerLink="/home/contact-us" href="#">{{ 'shared.contact' | translate }}</a></li>
-          <li><a routerLink="/home/press">{{ 'shared.press' | translate }}</a></li>
-        </ul>
-      </div>
-
-     
-
-      <!-- Resources -->
-      <div class="col-lg-2 col-md-4">
-        <h5>{{ 'shared.resources' | translate }}</h5>
-        <ul class="footer-links">
-          <li><a routerLink="/home/help">{{ 'shared.helpCenter' | translate }}</a></li>
-          <!-- <li><a  routerLink="/home/blog">{{ 'shared.blog' | translate }}</a></li>
-          <li><a routerLink="/home/webinars" >{{ 'shared.webinars' | translate }}</a></li>
-          <li><a routerLink="/home/site-map">{{ 'shared.siteMap' | translate }}</a></li> -->
-        </ul>
+      <div class="col-md-6 text-center text-md-end">
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-3">
+          <a routerLink="/privacy" class="text-light-emphasis text-decoration-none hover-lift">
+            {{ 'shared.privacy' | translate }}
+          </a>
+          <span class="text-info">•</span>
+          <a routerLink="/terms" class="text-light-emphasis text-decoration-none hover-lift">
+            {{ 'shared.terms' | translate }}
+          </a>
+          <span class="text-info">•</span>
+          <a routerLink="/cookies" class="text-light-emphasis text-decoration-none hover-lift">
+            {{ 'shared.cookies' | translate }}
+          </a>
+          <span class="text-info">•</span>
+          <button (click)="scrollToTop()" 
+                  class="btn btn-link text-info text-decoration-none p-0 ms-2">
+            <i class="bi bi-arrow-up-circle-fill h4"></i>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="copyright">
-      <p>{{ 'shared.copyright' | translate }}</p>
-    </div>
   </div>
 </footer>

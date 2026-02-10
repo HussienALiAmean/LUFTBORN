@@ -4,6 +4,7 @@ import { GenericTableComponent } from './components/generic-table/generic-table.
 import { StudentsComponent } from './pages/students/students.component';
 import { DepartmentsComponent } from './pages/departments/departments.component';
 import { DepartmentsRoutingModule } from './department-routing.module';
+import { GenericModalComponent } from './components/generic-modal/generic-modal.component';
 
 
 
@@ -12,6 +13,7 @@ import { DepartmentsRoutingModule } from './department-routing.module';
   imports: [
     CommonModule,
     GenericTableComponent,
+    GenericModalComponent,
     DepartmentsRoutingModule
   ]
 

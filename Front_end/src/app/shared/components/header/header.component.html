@@ -1,15 +1,47 @@
-<nav class="navbar navbar-expand-lg fixed-top"[ngClass]="{'navbar-transparent': !isScrolled, 'navbar-solid': isScrolled }">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" 
+     [ngClass]="{'bg-transparent': !isScrolled, 'bg-dark': isScrolled, 'shadow': isScrolled}">
   <div class="container">
-    <a class="navbar-brand text-white" href="#">LUFTBORN</a>
+    
+    <!-- Brand Logo - Pure Bootstrap -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/home">
+      <span class="fw-bold fs-3 text-white position-relative">
+        LUFTBORN
+        <span class="badge bg-info text-dark fs-6 ms-2" style="position: absolute; top: -8px; right: -45px;">
+          TECH
+        </span>
+      </span>
+    </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse">
+    <!-- Bootstrap Toggler Button -->
+    <button class="navbar-toggler border-0" 
+            type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav"
+            [attr.aria-expanded]="isMobileMenuOpen"
+            (click)="isMobileMenuOpen = !isMobileMenuOpen"
+            aria-controls="navbarNav" 
+            aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link text-white" routerLink="/departments">Departments</a>
+    <!-- Bootstrap Collapsible Menu -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item mx-1" *ngFor="let item of navigationItems">
+          <a class="nav-link text-white px-3 py-2 rounded" 
+             [routerLink]="item.path" 
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact: true}">
+            {{ item.label }}
+          </a>
+        </li>
+        
+        <!-- CTA Button - Bootstrap Classes -->
+        <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+          <a class="btn btn-outline-info btn-lg px-4 rounded-pill fw-semibold" 
+             routerLink="/get-started">
+            Get Started
+          </a>
         </li>
       </ul>
     </div>

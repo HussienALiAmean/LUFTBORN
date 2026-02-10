@@ -1,1 +1,6 @@
-{}
+{
+    "departments": "الأقسام",
+    "add-new-department": "إضافة قسم جديد",
+    "name": "الإسم",
+    "description": "الوصف"
+}

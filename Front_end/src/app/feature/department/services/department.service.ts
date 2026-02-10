@@ -10,10 +10,13 @@ export class DepartmentService {
 
   constructor(private httpService: HttpService) {}
 
-  getAll(page: number, size: number) {
-    return this.httpService.get<PagedResult<Department>>(
-      `${this.api}?pageNumber=${page}&pageSize=${size}`
-    );
+  getAllByPageing(page: number, size: number)
+  {
+    return this.httpService.get<PagedResult<Department>>( `${this.api}?pageNumber=${page}&pageSize=${size}`);
+  }
+  getAll()
+  {
+    return this.httpService.get<PagedResult<Department>>( `${this.api}`);
   }
   getById(id: string) {
     return this.httpService.get<Department>(`${this.api}/${id}`);
